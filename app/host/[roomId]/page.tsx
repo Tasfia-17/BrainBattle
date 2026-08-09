@@ -77,12 +77,19 @@ export default function HostRoomPage() {
   // ── Portal: leaderboard channel ─────────────────────────────────────────
   useChannel<LeaderboardMessage>({
     channelId: `game-${roomId}-leaderboard`,
-    history: 10,
+    history: 1,
     onMessage: (msg) => {
       const c = msg.content
       if (c.players) setPlayers(c.players)
-      if (c.type === 'leaderboard') setPhase('leaderboard')
-      if (c.type === 'reveal') { setPhase('reveal'); setCommentary(c.commentary) }
+      if (c.type === 'leaderboard') {
+        setPhase(prev =>
+          prev === 'lobby' || prev === 'starting' || prev === 'question' ? prev : 'leaderboard'
+        )
+      }
+      if (c.type === 'reveal') {
+        setPhase(prev => prev === 'question' ? 'reveal' : prev)
+        setCommentary(c.commentary)
+      }
       if (c.type === 'game-over') { setPhase('finished'); setCommentary(c.commentary) }
     },
   })

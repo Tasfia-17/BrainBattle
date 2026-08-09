@@ -88,21 +88,29 @@ export function useGame({ roomId, playerId, playerName, wsUrl }: UseGameOptions)
   })
 
   // ── Portal: leaderboard channel ───────────────────────────────────────────
-  // history: 10 — late joiners catch up on recent reveal/leaderboard events
+  // history: 1 — just enough to catch the latest leaderboard/reveal on reconnect.
+  // We guard phase transitions so a replayed reveal from a previous round cannot
+  // overwrite the question phase the player is currently in.
   useChannel<LeaderboardMessage>({
     channelId: `game-${roomId}-leaderboard`,
-    history: 10,
+    history: 1,
     onMessage: (msg) => {
       const c = msg.content
       if (c.type === 'leaderboard') {
         setPlayers(c.players)
-        if (phase !== 'lobby') setPhase('leaderboard')
+        // Only move to leaderboard phase if we are past lobby/starting —
+        // prevents a replayed leaderboard message from stomping on question phase
+        setPhase(prev =>
+          prev === 'lobby' || prev === 'starting' || prev === 'question' ? prev : 'leaderboard'
+        )
       } else if (c.type === 'reveal') {
         setPlayers(c.players)
         setCorrectIndex(c.correctIndex ?? null)
         setFastestPlayer(c.fastestPlayer)
         setCommentary(c.commentary)
-        setPhase('reveal')
+        // Only move to reveal if we were actually in question phase —
+        // prevents stale reveal from history overriding an active question
+        setPhase(prev => prev === 'question' ? 'reveal' : prev)
       } else if (c.type === 'game-over') {
         setPlayers(c.players)
         setCommentary(c.commentary)
