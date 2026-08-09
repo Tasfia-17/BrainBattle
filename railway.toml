@@ -1,0 +1,15 @@
+[build]
+builder = "nixpacks"
+buildCommand = "npm install && npm run server:build"
+
+[deploy]
+startCommand = "npm run server:start"
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 5
+
+[environments.production.variables]
+PORT = "8080"
+NODE_ENV = "production"
+# Set these in the Railway dashboard (not here — secrets):
+# PORTAL_SECRET = sk_...
+# OPENROUTER_API_KEY = sk-or-v1-...
