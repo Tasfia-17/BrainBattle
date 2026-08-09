@@ -1,0 +1,238 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== VT323 PIXEL FONT ===== */
+@font-face {
+  font-family: 'VT323';
+  src: url('/fonts/VT323-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== DESIGN TOKENS ===== */
+:root {
+  --bb-bg:      #0d0d1a;
+  --bb-surface: #1a1a2e;
+  --bb-panel:   #16213e;
+  --bb-border:  #0f3460;
+  --bb-accent:  #e94560;
+  --bb-gold:    #ffd700;
+  --bb-green:   #00ff88;
+  --bb-blue:    #4fc3f7;
+  --bb-text:    #e0e0ff;
+  --bb-muted:   #6b6b9a;
+
+  --shadow-pixel:    4px 4px 0px 0px rgba(0,0,0,1);
+  --shadow-pixel-sm: 2px 2px 0px 0px rgba(0,0,0,1);
+}
+
+/* ===== BASE ===== */
+html, body {
+  overflow-x: hidden;
+  background: var(--bb-bg);
+  color: var(--bb-text);
+  font-family: 'Courier New', monospace;
+  min-height: 100vh;
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+
+/* ===== PIXEL SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bb-surface); }
+::-webkit-scrollbar-thumb { background: var(--bb-border); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--bb-accent); }
+
+/* ===== PIXEL TEXTURE OVERLAY ===== */
+.pixel-bg {
+  background-color: var(--bb-bg);
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(233,69,96,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(79,195,247,0.06) 0%, transparent 40%),
+    radial-gradient(circle at 60% 80%, rgba(206,147,216,0.05) 0%, transparent 40%);
+}
+
+/* ===== GLASS SURFACE (from CinePurr) ===== */
+.glass-surface {
+  position: relative;
+  overflow: hidden;
+  background: rgba(26, 26, 46, 0.7);
+  backdrop-filter: blur(12px) saturate(1.8);
+  -webkit-backdrop-filter: blur(12px) saturate(1.8);
+  border: 1px solid rgba(79, 195, 247, 0.15);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ===== PIXEL CARD ===== */
+.pixel-card {
+  background: var(--bb-surface);
+  border: 2px solid var(--bb-border);
+  box-shadow: var(--shadow-pixel);
+  position: relative;
+}
+
+.pixel-card::before {
+  content: '';
+  position: absolute;
+  top: -2px; left: -2px; right: -2px; bottom: -2px;
+  border: 1px solid rgba(79, 195, 247, 0.1);
+  pointer-events: none;
+}
+
+/* ===== PIXEL BUTTON ===== */
+.pixel-btn {
+  font-family: 'VT323', monospace;
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+  border: 2px solid currentColor;
+  box-shadow: var(--shadow-pixel);
+  transition: transform 80ms, box-shadow 80ms;
+  cursor: pointer;
+  text-transform: uppercase;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.25rem;
+  user-select: none;
+}
+
+.pixel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-pixel-sm);
+}
+
+.pixel-btn-accent {
+  background: var(--bb-accent);
+  color: white;
+  border-color: #c1002e;
+}
+
+.pixel-btn-green {
+  background: var(--bb-green);
+  color: #000;
+  border-color: #00b860;
+}
+
+.pixel-btn-outline {
+  background: transparent;
+  color: var(--bb-blue);
+  border-color: var(--bb-blue);
+}
+
+.pixel-btn-gold {
+  background: var(--bb-gold);
+  color: #000;
+  border-color: #b8960c;
+}
+
+/* ===== PIXEL FONT UTILITIES ===== */
+.font-pixel { font-family: 'VT323', monospace; }
+
+/* ===== TIMER RING ===== */
+@keyframes timerPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(233,69,96,0.7); }
+  50%       { box-shadow: 0 0 0 12px rgba(233,69,96,0); }
+}
+.timer-pulse { animation: timerPulse 1s ease-in-out infinite; }
+
+/* ===== ANSWER CORRECT/WRONG FLASH ===== */
+@keyframes correctFlash {
+  0%   { background: var(--bb-surface); }
+  30%  { background: rgba(0, 255, 136, 0.3); }
+  100% { background: var(--bb-surface); }
+}
+@keyframes wrongFlash {
+  0%   { background: var(--bb-surface); }
+  30%  { background: rgba(233, 69, 96, 0.3); }
+  100% { background: var(--bb-surface); }
+}
+.answer-correct { animation: correctFlash 0.8s ease-out forwards; }
+.answer-wrong   { animation: wrongFlash 0.8s ease-out forwards; }
+
+/* ===== LEADERBOARD RANK COLORS ===== */
+.rank-1 { color: var(--bb-gold); text-shadow: 0 0 10px rgba(255,215,0,0.6); }
+.rank-2 { color: #c0c0c0; }
+.rank-3 { color: #cd7f32; }
+
+/* ===== SCORE POP ANIMATION ===== */
+@keyframes scorePop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.5); color: var(--bb-gold); }
+  100% { transform: scale(1); }
+}
+.score-pop { animation: scorePop 0.5s cubic-bezier(0.36,0.07,0.19,0.97); }
+
+/* ===== QUESTION CARD SLIDE IN ===== */
+@keyframes questionSlide {
+  0%   { opacity: 0; transform: translateY(-20px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.question-enter { animation: questionSlide 0.35s ease-out forwards; }
+
+/* ===== ELIMINATION EFFECT ===== */
+@keyframes eliminate {
+  0%   { opacity: 1; transform: scale(1); filter: brightness(1); }
+  50%  { opacity: 0.5; transform: scale(0.95); filter: brightness(0.3) saturate(0); }
+  100% { opacity: 0.3; transform: scale(0.92); filter: brightness(0.2) saturate(0); }
+}
+.player-eliminated { animation: eliminate 1s ease-out forwards; }
+
+/* ===== REACTION FLOAT ===== */
+@keyframes reactionFloat {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-80px) scale(1.5); }
+}
+.reaction-float { animation: reactionFloat 1.5s ease-out forwards; }
+
+/* ===== SCANLINE EFFECT (retro CRT) ===== */
+.scanlines {
+  position: relative;
+}
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ===== PROGRESS BAR ===== */
+.pixel-progress {
+  height: 8px;
+  background: var(--bb-panel);
+  border: 2px solid var(--bb-border);
+  overflow: hidden;
+}
+.pixel-progress-fill {
+  height: 100%;
+  transition: width 0.3s linear;
+}
+
+/* ===== INPUT ===== */
+.pixel-input {
+  background: var(--bb-panel);
+  border: 2px solid var(--bb-border);
+  color: var(--bb-text);
+  font-family: 'Courier New', monospace;
+  padding: 0.5rem 0.75rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.pixel-input:focus {
+  border-color: var(--bb-blue);
+  box-shadow: 0 0 0 1px var(--bb-blue);
+}
+.pixel-input::placeholder { color: var(--bb-muted); }
