@@ -1,15 +1,8 @@
 [build]
 builder = "nixpacks"
-buildCommand = "npm install && npm run server:build"
+buildCommand = "npm install && npx tsc --outDir dist-server --module commonjs --moduleResolution node --esModuleInterop --skipLibCheck --incremental false server/index.ts"
 
 [deploy]
-startCommand = "npm run server:start"
+startCommand = "node dist-server/server/index.js"
 restartPolicyType = "on_failure"
 restartPolicyMaxRetries = 5
-
-[environments.production.variables]
-PORT = "8080"
-NODE_ENV = "production"
-# Set these in the Railway dashboard (not here — secrets):
-# PORTAL_SECRET = sk_...
-# OPENROUTER_API_KEY = sk-or-v1-...
