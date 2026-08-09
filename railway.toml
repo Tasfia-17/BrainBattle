@@ -1,6 +1,6 @@
 [build]
 builder = "nixpacks"
-buildCommand = "npm install && npx tsc --outDir dist-server --module commonjs --moduleResolution node --esModuleInterop --skipLibCheck --incremental false server/index.ts"
+buildCommand = "npm install && npx tsc --outDir dist-server --module commonjs --moduleResolution node --target es2017 --esModuleInterop --skipLibCheck --incremental false server/index.ts"
 
 [deploy]
 startCommand = "node dist-server/server/index.js"

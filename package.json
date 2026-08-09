@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "server": "tsx server/index.ts",
-    "server:build": "tsc --outDir dist-server --module commonjs --moduleResolution node --esModuleInterop --skipLibCheck --incremental false server/index.ts",
+    "server:build": "tsc --outDir dist-server --module commonjs --moduleResolution node --target es2017 --esModuleInterop --skipLibCheck --incremental false server/index.ts",
     "server:start": "node dist-server/server/index.js"
   },
   "dependencies": {
