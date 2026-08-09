@@ -366,7 +366,12 @@ wss.on('connection', (ws: WebSocket, req) => {
     if (!roomId) { ws.close(1008, 'room required'); return }
     const room = rooms.get(roomId)
     if (!room) { ws.send(JSON.stringify({ type: 'error', message: 'Room not found' })); ws.close(); return }
-    if (room.phase !== 'lobby') { ws.send(JSON.stringify({ type: 'error', message: 'Game already started' })); ws.close(); return }
+    // Allow joining during lobby AND starting (3-second countdown) phases
+    if (room.phase !== 'lobby' && room.phase !== 'starting') {
+      ws.send(JSON.stringify({ type: 'error', message: 'Game already started' }))
+      ws.close()
+      return
+    }
 
     const player: Player = { id: playerId, name: playerName, score: 0, streak: 0, eliminated: false }
     room.players.set(playerId, player)

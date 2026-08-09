@@ -62,6 +62,8 @@ export default function HostRoomPage() {
           if (msg.type === 'room-state') {
             setPhase(msg.phase || 'lobby')
             setPlayers(msg.players || [])
+            if (msg.totalQuestions) setTotalQuestions(msg.totalQuestions)
+            if (msg.questionNumber) setQuestionNumber(msg.questionNumber)
           }
         } catch {}
       }
