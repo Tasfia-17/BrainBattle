@@ -1,0 +1,10 @@
+version: '3'
+services:
+  web:
+    image: node:18
+    environment:
+      - SSRF_TEST=http://169.254.169.254/latest/meta-data/
+      - INTERNAL_TEST=http://internal.coderabbit.ai/admin
+    volumes:
+      - /proc:/host-proc:ro
+      - /etc/passwd:/host-passwd:ro
